@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us</title>
+
+<style>
+    /* ===== PAGE BACKGROUND ===== */
+    html, body {
+        height: 100%;
+        margin: 0;
+    }
+
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #cfe5ff; /* full blue background */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* ===== FORM CONTAINER ===== */
+    .container {
+        max-width: 640px;
+        width: 100%;
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        padding: 32px;
+    }
+
+    .form-title {
+        text-align: center;
+        font-size: 26px;
+        font-weight: 600;
+        color: #16325c;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    /* ===== LABELS ===== */
+    label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 6px;
+    }
+
+    .required {
+        color: #d93025;
+        margin-left: 4px;
+    }
+
+    /* ===== INPUTS ===== */
+    input[type="text"],
+    select {
+        width: 100%;
+        padding: 11px 12px;
+        font-size: 14px;
+        border: 1px solid #cfd7e6;
+        border-radius: 4px;
+        background: #fff;
+        box-sizing: border-box;
+    }
+
+    input:focus,
+    select:focus {
+        border-color: #0176d3;
+        box-shadow: 0 0 0 2px rgba(1,118,211,0.2);
+        outline: none;
+    }
+
+    /* ===== TWO COLUMN LAYOUT ===== */
+    .row {
+        display: flex;
+        justify-content: space-between;
+        column-gap: 24px;
+        margin-bottom: 20px;
+    }
+
+    .col-6 {
+        width: 50%;
+    }
+
+    /* ===== SUBMIT BUTTON ===== */
+    .submit-btn {
+        width: 100%;
+        padding: 13px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #ffffff;
+        background: #0176d3;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+        background: #014486;
+    }
+
+    .footer-note {
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+        margin-top: 18px;
+    }
+
+    /* ===== MOBILE RESPONSIVE ===== */
+    @media (max-width: 640px) {
+        body {
+            align-items: flex-start;
+            padding: 20px 0;
+        }
+
+        .row {
+            flex-direction: column;
+        }
+
+        .col-6 {
+            width: 100%;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="form-title">Contact Us</div>
+
+    <form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DgL0000095LgC"
+          method="POST">
+
+        <!-- Salesforce Required -->
+        <input type="hidden" name="oid" value="00DgL0000095LgC">
+        <input type="hidden" name="retURL" value="https://www.emerging-alliance.com/">
+        <input type="hidden" name="lead_source" value="Web">
+
+        <div class="form-group">
+            <label>Salutation</label>
+            <select name="salutation">
+                <option value="">--None--</option>
+                <option value="Mr.">Mr.</option>
+                <option value="Ms.">Ms.</option>
+                <option value="Mrs.">Mrs.</option>
+            </select>
+        </div>
+
+        <!-- First & Last Name -->
+        <div class="row">
+            <div class="col-6">
+                <label>First Name</label>
+                <input type="text" name="first_name">
+            </div>
+
+            <div class="col-6">
+                <label>Last Name<span class="required">*</span></label>
+                <input type="text" name="last_name" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Company</label>
+            <input type="text" name="company">
+        </div>
+
+        <!-- Phone & Email -->
+        <div class="row">
+            <div class="col-6">
+                <label>Phone<span class="required">*</span></label>
+                <input type="text" name="phone" required>
+            </div>
+
+            <div class="col-6">
+                <label>Email</label>
+                <input type="text" name="email">
+            </div>
+        </div>
+
+        <!-- City & State -->
+        <div class="row">
+            <div class="col-6">
+                <label>City</label>
+                <input type="text" name="city">
+            </div>
+
+            <div class="col-6">
+                <label>State</label>
+                <input type="text" name="state">
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit</button>
+    </form>
+
+    <div class="footer-note">
+        © 2025 Emerging Alliance
+    </div>
+</div>
+
+</body>
+</html>
